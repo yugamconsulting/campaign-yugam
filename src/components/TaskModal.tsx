@@ -18,7 +18,7 @@ export const TaskModal = () => {
         <div className="fixed inset-0 bg-brand-navy/60 backdrop-blur-md flex items-center justify-center z-[500] p-4">
           <motion.div 
             initial={{ scale: 0.9, opacity: 0, y: 20 }}
-            animate={{ scale: 1, opacity: 1, y: 0 }}
+            animate={{ scale: 1, opacity: 1, y: 0, transition: { type: "spring", stiffness: 400, damping: 30 } }}
             exit={{ scale: 0.9, opacity: 0, y: 10 }}
             className="bg-white rounded-[2.5rem] shadow-2xl w-full max-w-md overflow-hidden border border-white/20"
           >
@@ -29,7 +29,7 @@ export const TaskModal = () => {
               </div>
               <button 
                 onClick={() => setShowTaskPopup(false)}
-                className="p-2 bg-white text-slate-400 hover:text-brand-navy rounded-full shadow-sm transition-all"
+                className="p-2 bg-white text-slate-400 hover:text-brand-navy rounded-full shadow-sm transition-all active:scale-95"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -48,7 +48,15 @@ export const TaskModal = () => {
                   <p className="text-[10px] font-black text-slate-300 uppercase tracking-[0.2em] mb-4">Pending Campaign Updates ({myPendingTasks.length})</p>
                   <div className="space-y-3">
                     {myPendingTasks.map((task) => (
-                      <div key={task.id} className="p-5 bg-slate-50 rounded-[2rem] border border-slate-100 flex justify-between items-center group hover:bg-white hover:shadow-xl hover:shadow-slate-200/40 transition-all duration-300">
+                      <motion.div 
+                        key={task.id} 
+                        whileTap={{ scale: 0.97 }}
+                        className="p-5 bg-slate-50 rounded-[2rem] border border-slate-100 flex justify-between items-center group hover:bg-white hover:shadow-xl hover:shadow-slate-200/40 transition-all duration-300 cursor-pointer"
+                        onClick={() => {
+                          setShowTaskPopup(false);
+                          navigate('/campaigns');
+                        }}
+                      >
                         <div className="flex items-center gap-4">
                           <div className="w-10 h-10 rounded-2xl bg-brand-green/10 flex items-center justify-center text-brand-green">
                             <Megaphone className="w-5 h-5" />
@@ -62,7 +70,7 @@ export const TaskModal = () => {
                           <Clock className="w-3.5 h-3.5" />
                           <span className="text-[9px] font-black uppercase tracking-tighter">Missing</span>
                         </div>
-                      </div>
+                      </motion.div>
                     ))}
                   </div>
                 </>
@@ -72,7 +80,7 @@ export const TaskModal = () => {
             <div className="p-8 border-t border-slate-50 flex gap-4">
               <button 
                 onClick={() => setShowTaskPopup(false)}
-                className="flex-1 h-14 rounded-2xl bg-slate-50 text-slate-400 font-black uppercase text-[10px] tracking-widest hover:bg-slate-100 transition-all"
+                className="flex-1 h-14 rounded-2xl bg-slate-50 text-slate-400 font-black uppercase text-[10px] tracking-widest hover:bg-slate-100 transition-all active:scale-95"
               >
                 Later
               </button>
@@ -81,7 +89,7 @@ export const TaskModal = () => {
                   setShowTaskPopup(false);
                   navigate('/campaigns');
                 }}
-                className="flex-[2] h-14 rounded-2xl bg-brand-green text-white font-black uppercase text-[10px] tracking-widest shadow-xl shadow-brand-green/20 hover:scale-[1.02] transition-all flex items-center justify-center gap-2"
+                className="flex-[2] h-14 rounded-2xl bg-brand-green text-white font-black uppercase text-[10px] tracking-widest shadow-xl shadow-brand-green/20 hover:scale-[1.02] transition-all flex items-center justify-center gap-2 active:scale-[0.96]"
               >
                 Start Updating
                 <ChevronRight className="w-4 h-4" />

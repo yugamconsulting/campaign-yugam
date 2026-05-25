@@ -505,8 +505,8 @@ export const CampaignList = () => {
                     <td className="px-6 py-5">
                         <div className="w-40">
                             <div className="flex justify-between mb-1.5">
-                                <span className="text-[8px] font-black text-slate-400 uppercase">Used {Math.round(c.pacing)}%</span>
-                                <span className="text-[8px] font-black text-brand-navy">REMAIN: {formatCurrency(c.remainingBalance)}</span>
+                                <span className="text-[8px] font-black text-slate-400 uppercase font-mono-nums">Used {Math.round(c.pacing)}%</span>
+                                <span className="text-[8px] font-black text-brand-navy font-mono-nums">REMAIN: {formatCurrency(c.remainingBalance)}</span>
                             </div>
                             <div className="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
                                 <div className={cn("h-full transition-all duration-1000", c.pacing > 90 ? "bg-rose-500" : "bg-brand-green")} style={{ width: `${Math.min(100, c.pacing)}%` }} />
@@ -613,8 +613,8 @@ export const CampaignList = () => {
                 <div className="space-y-4">
                   <div>
                     <div className="flex justify-between mb-1.5">
-                      <span className="text-[8px] font-black text-slate-400 uppercase">Pacing: {Math.round(c.pacing)}%</span>
-                      <span className="text-[8px] font-black text-brand-navy uppercase">Left: {formatCurrency(c.remainingBalance)}</span>
+                      <span className="text-[8px] font-black text-slate-400 uppercase font-mono-nums">Pacing: {Math.round(c.pacing)}%</span>
+                      <span className="text-[8px] font-black text-brand-navy uppercase font-mono-nums">Left: {formatCurrency(c.remainingBalance)}</span>
                     </div>
                     <div className="h-1.5 w-full bg-slate-50 rounded-full overflow-hidden">
                       <div className={cn("h-full transition-all duration-1000", c.pacing > 90 ? "bg-rose-500" : "bg-brand-green")} style={{ width: `${Math.min(100, c.pacing)}%` }} />
@@ -856,7 +856,7 @@ export const CampaignList = () => {
                           <div className="w-10 h-10 rounded-2xl bg-brand-green/10 flex items-center justify-center text-brand-green shadow-sm"><Zap size={18} /></div>
                           <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Est. Daily Budget</span>
                         </div>
-                        <span className="text-lg font-black text-brand-navy italic">{formatCurrency(calculatedDailyBudget)}</span>
+                        <span className="text-lg font-black text-brand-navy italic font-mono-nums">{formatCurrency(calculatedDailyBudget)}</span>
                     </div>
                   </div>
                 </div>
@@ -950,7 +950,7 @@ export const CampaignList = () => {
                             <>
                               <div className="flex justify-between items-center">
                                 <span className="text-[10px] font-black text-slate-400 uppercase">Amount</span>
-                                <span className="text-xs font-black text-brand-navy">{formatCurrency(item.amount)}</span>
+                                <span className="text-xs font-black text-brand-navy font-mono-nums">{formatCurrency(item.amount)}</span>
                               </div>
                               <div className="flex justify-between items-end mt-4">
                                 <div className="flex-1">
