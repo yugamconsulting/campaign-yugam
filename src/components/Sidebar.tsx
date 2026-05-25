@@ -100,8 +100,9 @@ export const Sidebar = () => {
         </button>
       </nav>
 
-      {/* MOBILE TOP HEADER */}
-      <header className="lg:hidden fixed top-0 left-0 right-0 h-14 bg-white/80 backdrop-blur-xl border-b border-slate-100 flex items-center justify-between px-6 z-[400]">
+      {/* MOBILE TOP HEADER - Dynamic Island Style */}
+      <header className="lg:hidden fixed top-0 left-0 right-0 h-16 dynamic-island-header z-[400]">
+        <div className="h-full flex items-center justify-between px-6">
           <div className="flex items-center gap-2.5">
             <img src="./logo.png" alt="Logo" className="h-7 w-auto object-contain" />
             <span className="font-black text-brand-navy italic tracking-tighter text-lg leading-none uppercase">YUGAM.</span>
@@ -115,6 +116,7 @@ export const Sidebar = () => {
                 )}></span>
              </div>
           </div>
+        </div>
       </header>
 
       {/* DESKTOP SIDEBAR */}

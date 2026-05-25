@@ -53,36 +53,44 @@ export const Dashboard = () => {
   }));
 
   return (
-    <div className="space-y-10">
-      <div className="flex justify-between items-end">
-        <div>
-          <h1 className="text-4xl font-black text-brand-navy tracking-tighter italic uppercase">Budget Control</h1>
-          <p className="text-slate-500 mt-1 font-black uppercase tracking-[0.2em] text-[10px]">Agency Dashboard</p>
-        </div>
-        <div className="hidden lg:flex gap-3 bg-white p-5 rounded-[2rem] shadow-xl shadow-slate-200/50 border border-white">
-          <div className="text-right">
-            <p className="text-[10px] text-slate-400 uppercase font-black tracking-widest">Spending Progress</p>
-            <p className="text-2xl font-black text-brand-navy">
-              {totalBudget > 0 ? formatPercent((totalSpent / totalBudget) * 100) : '0.0%'}
-            </p>
+    <div className="space-y-10 gradient-mesh-bg relative">
+      {/* Gradient Mesh Background Layer */}
+      <div className="absolute inset-0 gradient-mesh-bg pointer-events-none" />
+      
+      <div className="relative z-10">
+        <div className="flex justify-between items-end">
+          <div>
+            <h1 className="text-4xl font-black text-brand-navy tracking-tighter italic uppercase">Budget Control</h1>
+            <p className="text-slate-500 mt-1 font-black uppercase tracking-[0.2em] text-[10px]">Agency Dashboard</p>
+          </div>
+          <div className="hidden lg:flex gap-3 bg-white p-5 rounded-[2rem] shadow-xl shadow-slate-200/50 border border-white">
+            <div className="text-right">
+              <p className="text-[10px] text-slate-400 uppercase font-black tracking-widest">Spending Progress</p>
+              <p className="text-2xl font-black text-brand-navy font-mono-nums">
+                {totalBudget > 0 ? formatPercent((totalSpent / totalBudget) * 100) : '0.0%'}
+              </p>
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* Stats Grid - Swipable on Mobile */}
-      <div className="flex lg:grid lg:grid-cols-4 gap-6 lg:gap-8 overflow-x-auto lg:overflow-x-visible pb-4 lg:pb-0 no-scrollbar snap-x snap-mandatory -mx-2 px-2">
-        {stats.map((stat, i) => (
-          <div key={i} className="neo-card p-7 lg:p-9 flex flex-col justify-between hover:scale-[1.03] transition-all duration-500 group min-w-[240px] lg:min-w-0 snap-center">
-            <div className={cn("w-14 lg:w-16 h-14 lg:h-16 rounded-[1.5rem] text-white flex items-center justify-center shadow-2xl mb-8 lg:mb-10 group-hover:rotate-6 transition-transform", stat.color)}>
-              <stat.icon className="w-6 lg:w-7 h-6 lg:h-7" />
-            </div>
-            <div>
-              <p className="text-[10px] lg:text-[11px] font-black text-slate-400 uppercase tracking-widest leading-none">{stat.label}</p>
-              <h3 className="text-2xl lg:text-4xl font-black text-brand-navy mt-2 tracking-tighter italic uppercase leading-none">{stat.value}</h3>
-            </div>
-          </div>
-        ))}
-      </div>
+        {/* Stats Grid - Swipable on Mobile */}
+        <div className="flex lg:grid lg:grid-cols-4 gap-6 lg:gap-8 overflow-x-auto lg:overflow-x-visible pb-4 lg:pb-0 no-scrollbar snap-x snap-mandatory -mx-2 px-2">
+          {stats.map((stat, i) => (
+            <motion.div 
+              key={i} 
+              whileTap={{ scale: 0.96 }}
+              className="neo-card p-7 lg:p-9 flex flex-col justify-between hover:scale-[1.03] transition-all duration-500 group min-w-[240px] lg:min-w-0 snap-center"
+            >
+              <div className={cn("w-14 lg:w-16 h-14 lg:h-16 rounded-[1.5rem] text-white flex items-center justify-center shadow-2xl mb-8 lg:mb-10 group-hover:rotate-6 transition-transform", stat.color)}>
+                <stat.icon className="w-6 lg:w-7 h-6 lg:h-7" />
+              </div>
+              <div>
+                <p className="text-[10px] lg:text-[11px] font-black text-slate-400 uppercase tracking-widest leading-none">{stat.label}</p>
+                <h3 className="text-2xl lg:text-4xl font-black text-brand-navy mt-2 tracking-tighter italic uppercase leading-none font-mono-nums">{stat.value}</h3>
+              </div>
+            </motion.div>
+          ))}
+        </div>
 
       {/* Outstanding Payments Section */}
       {campaigns.filter(c => c.paymentStatus === 'Pending').length > 0 && (
@@ -254,6 +262,7 @@ export const Dashboard = () => {
             </div>
           )}
         </div>
+      </div>
       </div>
     </div>
   );

@@ -22,6 +22,12 @@ export const ClientReport = ({ campaignId, onClose }: { campaignId: string, onCl
     end: format(new Date(), 'yyyy-MM-dd')
   });
 
+  const handleBackdropClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (e.target === e.currentTarget) {
+      onClose();
+    }
+  };
+
   const campaign = getCampaignsWithStats().find(c => c.id === campaignId);
   if (!campaign) return null;
 
@@ -133,6 +139,7 @@ export const ClientReport = ({ campaignId, onClose }: { campaignId: string, onCl
   return (
     <motion.div 
       initial={{ opacity: 0 }} animate={{ opacity: 1 }}
+      onClick={handleBackdropClick}
       className="fixed inset-0 bg-brand-navy/90 backdrop-blur-xl z-[600] flex items-center justify-center p-2 lg:p-4 overflow-y-auto"
     >
       <div className="relative w-full max-w-[420px] my-auto">
@@ -162,7 +169,7 @@ export const ClientReport = ({ campaignId, onClose }: { campaignId: string, onCl
                 <button onClick={() => handleCapture('download')} className="p-2 bg-white/10 text-white rounded-full hover:bg-white/20 transition-all border border-white/10 shadow-lg">
                   <Download className="w-4 h-4" />
                 </button>
-                <button onClick={onClose} className="p-2 bg-rose-500 text-white rounded-full hover:bg-rose-600 transition-all shadow-lg border border-white/10">
+                <button onClick={onClose} className="p-2 bg-rose-500 text-white rounded-full hover:bg-rose-600 transition-all shadow-lg border border-white/10" whileTap={{ scale: 0.96 }}>
                   <X className="w-4 h-4" />
                 </button>
             </div>
